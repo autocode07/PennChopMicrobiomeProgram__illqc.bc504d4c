@@ -82,15 +82,6 @@ class Trimmomatic(object):
 
     @staticmethod
     def parse_trim_summary(output):
-        for line in output.splitlines():
-            if line.startswith("Input Read Pairs"):
-                # Really hacky: split up all words and select the
-                # values we want. See test for expected output.
-                toks = line.split()
-                keys = ("input", "both_kept", "fwd_only", "rev_only", "dropped")
-                vals = (toks[3], toks[6], toks[11], toks[16], toks[19])
-                vals = tuple(int(x) for x in vals)
-                return dict(zip(keys, vals))
         raise ValueError(
             "Summary line not found in trimming output: %s" % output)
 
