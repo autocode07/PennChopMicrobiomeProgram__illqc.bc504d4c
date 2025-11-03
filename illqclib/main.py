@@ -106,29 +106,28 @@ class Fastqc(object):
         subprocess.check_call(args, stderr=subprocess.STDOUT)
 
 def main(argv=None):
-    p = argparse.ArgumentParser()
-    p.add_argument("--forward-reads", required=True,
-        type=argparse.FileType("r"),
-        help="Forward reads file (FASTQ format)")
-    p.add_argument("--reverse-reads", required=True,
-        type=argparse.FileType("r"),
-        help="Reverse reads file (FASTQ format)")
-    p.add_argument("--output-dir", required=True,
-        help="Output sequence data directory")
-    p.add_argument("--qc-output-dir", required=True,
-        help="Fastqc results directory")
-    p.add_argument("--summary-file", required=True,
-        type=argparse.FileType("w"),
-        help="Summary file")
-    p.add_argument("--config-file",
-        type=argparse.FileType("r"),
-        help="Configuration file (JSON format)")
-    args = p.parse_args(argv)
-
+    """TODO: Implement this function"""
+    parser = argparse.ArgumentParser(description='Illumina quality control pipeline')
+    parser.add_argument('forward_reads', type=argparse.FileType('r'),
+                        help='Forward reads FASTQ file')
+    parser.add_argument('reverse_reads', type=argparse.FileType('r'),
+                        help='Reverse reads FASTQ file')
+    parser.add_argument('-o', '--output-dir', required=True,
+                        help='Output directory for trimmed reads')
+    parser.add_argument('-q', '--qc-output-dir', required=True,
+                        help='Output directory for quality control reports')
+    parser.add_argument('-s', '--summary-file', type=argparse.FileType('w'),
+                        required=True, help='Summary output file')
+    parser.add_argument('-c', '--config-file', type=argparse.FileType('r'),
+                        help='Configuration file')
+    
+    args = parser.parse_args(argv)
+    
     config = get_config(args.config_file)
     
     fwd_fp = args.forward_reads.name
     rev_fp = args.reverse_reads.name
+    
     args.forward_reads.close()
     args.reverse_reads.close()
 
@@ -138,7 +137,7 @@ def main(argv=None):
     if not os.path.exists(args.output_dir):
         os.mkdir(args.output_dir)
     if not os.path.exists(before_trim_dir):
-        os.makedirs(before_trim_dir) # make folders recursively
+        os.makedirs(before_trim_dir)
     if not os.path.exists(after_trim_dir):
         os.makedirs(after_trim_dir)
     
