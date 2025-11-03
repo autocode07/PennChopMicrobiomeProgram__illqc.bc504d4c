@@ -95,7 +95,8 @@ class Trimmomatic(object):
             "Summary line not found in trimming output: %s" % output)
 
 class Fastqc(object):
-    def __init__(self,config):
+    def __init__(self, config):
+        """TODO: Implement this function"""
         self.config = config
 
     def run(self, fwd_fp, rev_fp, out_dir):
