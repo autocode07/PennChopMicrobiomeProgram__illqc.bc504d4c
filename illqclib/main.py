@@ -137,8 +137,6 @@ def main(argv=None):
 
     if not os.path.exists(args.output_dir):
         os.mkdir(args.output_dir)
-    if not os.path.exists(before_trim_dir):
-        os.makedirs(before_trim_dir) # make folders recursively
     if not os.path.exists(after_trim_dir):
         os.makedirs(after_trim_dir)
     
