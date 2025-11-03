@@ -25,10 +25,6 @@ def get_config(user_config_file):
         if os.path.exists(default_user_config_fp):
             user_config_file = open(default_user_config_fp)
     
-    if user_config_file is not None:
-        user_config = json.load(user_config_file)
-        config.update(user_config)
-    
     return config
 
 
