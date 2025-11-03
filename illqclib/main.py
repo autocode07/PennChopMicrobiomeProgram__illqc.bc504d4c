@@ -82,6 +82,8 @@ class Trimmomatic(object):
 
     @staticmethod
     def parse_trim_summary(output):
+        raise ValueError(
+            "Summary line not found in trimming output: %s" % output)
         for line in output.splitlines():
             if line.startswith("Input Read Pairs"):
                 # Really hacky: split up all words and select the
@@ -91,8 +93,6 @@ class Trimmomatic(object):
                 vals = (toks[3], toks[6], toks[11], toks[16], toks[19])
                 vals = tuple(int(x) for x in vals)
                 return dict(zip(keys, vals))
-        raise ValueError(
-            "Summary line not found in trimming output: %s" % output)
 
 class Fastqc(object):
     def __init__(self,config):
