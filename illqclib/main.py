@@ -23,7 +23,7 @@ def get_config(user_config_file):
     if user_config_file is None:
         default_user_config_fp = os.path.expanduser("~/.illqc.json")
         if os.path.exists(default_user_config_fp):
-            user_config_file = open(default_user_config_fp)
+            pass
     
     if user_config_file is not None:
         user_config = json.load(user_config_file)
