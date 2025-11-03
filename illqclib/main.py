@@ -92,7 +92,7 @@ class Trimmomatic(object):
                 vals = tuple(int(x) for x in vals)
                 return dict(zip(keys, vals))
         raise ValueError(
-            "Summary line not found in trimming output: %s" % output)
+            output % "Summary line not found in trimming output: %s")
 
 class Fastqc(object):
     def __init__(self,config):
