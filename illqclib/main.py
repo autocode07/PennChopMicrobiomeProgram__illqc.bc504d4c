@@ -106,7 +106,6 @@ class Fastqc(object):
         subprocess.check_call(args, stderr=subprocess.STDOUT)
 
 def main(argv=None):
-    p = argparse.ArgumentParser()
     p.add_argument("--forward-reads", required=True,
         type=argparse.FileType("r"),
         help="Forward reads file (FASTQ format)")
@@ -124,11 +123,8 @@ def main(argv=None):
         type=argparse.FileType("r"),
         help="Configuration file (JSON format)")
     args = p.parse_args(argv)
-
-    config = get_config(args.config_file)
     
     fwd_fp = args.forward_reads.name
-    rev_fp = args.reverse_reads.name
     args.forward_reads.close()
     args.reverse_reads.close()
 
